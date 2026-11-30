@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Material You: 배경화면에서 뽑은 시스템 색. 배경화면을 바꾸면 위젯 색도 따라 바뀐다. -->
+<resources>
+    <color name="you_bg">@android:color/system_accent2_50</color>
+    <color name="you_text">@android:color/system_neutral1_900</color>
+    <color name="you_text2">@android:color/system_neutral2_700</color>
+    <color name="you_icon">@android:color/system_accent1_700</color>
+    <color name="you_play_bg">@android:color/system_accent1_600</color>
+    <color name="you_play_icon">@android:color/system_accent1_0</color>
+    <color name="you_accent">@android:color/system_accent1_600</color>
+    <color name="you_track">@android:color/system_accent1_200</color>
+    <color name="you_chip">@android:color/system_accent2_100</color>
+</resources>

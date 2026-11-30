@@ -1,18 +1,26 @@
 package com.kki.spotifywidget
 
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.MediaSession
 import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
+import android.os.PowerManager
 import android.service.notification.NotificationListenerService
 
 /**
  * 알림 접근 권한을 받으면 시스템이 이 서비스를 계속 살려 둔다.
  * - Spotify 세션 변화를 감지해서 위젯을 즉시 갱신한다.
  * - 다른 앱(YouTube 등)의 세션이 '재생'으로 바뀌는 순간 Spotify를 일시정지한다.
+ * - 재생 중이고 화면이 켜져 있을 때만 진행 바를 주기적으로 갱신한다.
+ * - 슬립 타이머 '현재 곡 끝나면' 모드에서 곡/위치가 바뀌면 끝나는 시각을 다시 맞춘다.
  */
 class MediaListenerService : NotificationListenerService() {
 
@@ -24,7 +32,10 @@ class MediaListenerService : NotificationListenerService() {
     private class Watched(val controller: MediaController, val callback: MediaController.Callback, var lastState: Int)
     private val others = HashMap<MediaSession.Token, Watched>()
 
-    private val refresh = Runnable { PlayerWidgetProvider.updateAll(this) }
+    private val refresh = Runnable {
+        PlayerWidgetProvider.updateAll(this)
+        scheduleTick()
+    }
 
     private fun scheduleRefresh() {
         // 짧은 시간에 콜백이 몰려 와도 한 번만 그리도록 묶는다.
@@ -32,9 +43,33 @@ class MediaListenerService : NotificationListenerService() {
         handler.postDelayed(refresh, 150)
     }
 
+    // ---- 진행 바 주기 갱신 ----
+    private val tick = Runnable { refresh.run() }
+
+    private fun scheduleTick() {
+        handler.removeCallbacks(tick)
+        val interactive = getSystemService(PowerManager::class.java).isInteractive
+        if (interactive && SpotifyMedia.isPlaying(spotify) && WidgetRenderer.hasWidgets(this)) {
+            handler.postDelayed(tick, TICK_MS)
+        }
+    }
+
+    private val screenReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (intent.action == Intent.ACTION_SCREEN_ON) scheduleRefresh() else handler.removeCallbacks(tick)
+        }
+    }
+    private var screenReceiverRegistered = false
+
     private val spotifyCallback = object : MediaController.Callback() {
-        override fun onMetadataChanged(metadata: MediaMetadata?) = scheduleRefresh()
-        override fun onPlaybackStateChanged(state: PlaybackState?) = scheduleRefresh()
+        override fun onMetadataChanged(metadata: MediaMetadata?) {
+            onTrackOrPositionChanged(trackChanged = true)
+            scheduleRefresh()
+        }
+        override fun onPlaybackStateChanged(state: PlaybackState?) {
+            onTrackOrPositionChanged(trackChanged = false)
+            scheduleRefresh()
+        }
         override fun onSessionDestroyed() {
             attachSpotify(null)
             scheduleRefresh()
@@ -45,8 +80,38 @@ class MediaListenerService : NotificationListenerService() {
         sync(list.orEmpty(), initial = false)
     }
 
+    private var lastMediaId: String? = null
+
+    private fun onTrackOrPositionChanged(trackChanged: Boolean) {
+        if (!SleepTimer.isActive(this) || !SleepTimer.isEndOfTrack(this)) return
+        val id = spotify?.metadata?.let {
+            it.getString(MediaMetadata.METADATA_KEY_MEDIA_ID) ?: it.getString(MediaMetadata.METADATA_KEY_TITLE)
+        }
+        if (trackChanged && id != lastMediaId && lastMediaId != null && SleepTimer.remainingMs(this) < 3_000) {
+            // 알람이 조금 늦어 다음 곡으로 넘어갔다면 바로 멈춘다
+            lastMediaId = id
+            SpotifyMedia.pause(this)
+            SleepTimer.cancel(this)
+            return
+        }
+        lastMediaId = id
+        SleepTimer.recalcEndOfTrack(this)
+    }
+
     override fun onListenerConnected() {
         super.onListenerConnected()
+        if (!screenReceiverRegistered) {
+            val f = IntentFilter().apply {
+                addAction(Intent.ACTION_SCREEN_ON)
+                addAction(Intent.ACTION_SCREEN_OFF)
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                registerReceiver(screenReceiver, f, Context.RECEIVER_NOT_EXPORTED)
+            } else {
+                registerReceiver(screenReceiver, f)
+            }
+            screenReceiverRegistered = true
+        }
         val m = getSystemService(MediaSessionManager::class.java)
         msm = m
         try {
@@ -59,6 +124,11 @@ class MediaListenerService : NotificationListenerService() {
     }
 
     override fun onListenerDisconnected() {
+        if (screenReceiverRegistered) {
+            unregisterReceiver(screenReceiver)
+            screenReceiverRegistered = false
+        }
+        handler.removeCallbacks(tick)
         msm?.removeOnActiveSessionsChangedListener(sessionsListener)
         attachSpotify(null)
         others.values.forEach { it.controller.unregisterCallback(it.callback) }
@@ -127,5 +197,9 @@ class MediaListenerService : NotificationListenerService() {
         spotify?.unregisterCallback(spotifyCallback)
         spotify = c
         c?.registerCallback(spotifyCallback, handler)
+    }
+
+    companion object {
+        private const val TICK_MS = 5_000L
     }
 }

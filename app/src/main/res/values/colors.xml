@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="you_bg">#FF1E1F26</color>
+    <color name="you_text">#FFFFFFFF</color>
+    <color name="you_text2">#B3FFFFFF</color>
+    <color name="you_icon">#FFFFFFFF</color>
+    <color name="you_play_bg">#FFFFFFFF</color>
+    <color name="you_play_icon">#FF111111</color>
+    <color name="you_accent">#FFFFFFFF</color>
+    <color name="you_track">#40FFFFFF</color>
+    <color name="you_chip">#26FFFFFF</color>
+</resources>

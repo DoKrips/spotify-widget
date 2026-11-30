@@ -3,21 +3,70 @@
     <string name="app_name">Spotify 위젯</string>
     <string name="widget_name">Spotify 플레이어</string>
     <string name="widget_desc">Spotify에서 재생 중인 곡을 보고 제어합니다</string>
+    <string name="mini_widget_name">Spotify 미니</string>
+    <string name="mini_widget_desc">앨범 아트와 재생 버튼만 있는 작은 위젯</string>
     <string name="intro">홈 화면에서 Spotify 재생 중인 곡을 보고, 재생·일시정지·이전·다음 곡을 바로 조작할 수 있는 위젯이에요.</string>
+
     <string name="btn_access">알림 접근 권한 허용하기</string>
     <string name="btn_access_done">알림 접근 설정 다시 열기</string>
     <string name="btn_pin">홈 화면에 위젯 추가</string>
+    <string name="btn_pin_mini">홈 화면에 미니 위젯 추가</string>
     <string name="btn_spotify">Spotify 열기</string>
-    <string name="howto">사용 방법\n1. \'알림 접근 권한 허용하기\'를 눌러 이 앱을 켜 주세요. 재생 중인 곡 정보를 읽는 데만 쓰여요.\n2. \'홈 화면에 위젯 추가\'를 누르거나, 홈 화면을 길게 눌러 위젯 목록에서 추가하세요.\n3. Spotify에서 음악을 틀면 위젯에 바로 표시돼요. 앨범 아트를 누르면 Spotify가 열려요.</string>
+
+    <string name="section_look">위젯 모양</string>
+    <string name="theme_album">앨범 아트 색</string>
+    <string name="theme_you">배경화면 색 (Material You, Android 12 이상)</string>
+    <string name="theme_dark">어두운 색 고정</string>
+    <string name="opacity_label">배경 불투명도: %d%%</string>
+
+    <string name="section_play">재생</string>
+    <string name="auto_pause">다른 앱 재생 시 Spotify 일시정지</string>
+    <string name="auto_pause_desc">YouTube 등 다른 앱에서 영상·음악이 재생되기 시작하면 Spotify를 자동으로 멈춰요. 알림 접근 권한이 켜져 있어야 동작해요.</string>
+
+    <string name="section_shortcuts">바로가기</string>
+    <string name="shortcuts_desc">Spotify에서 재생목록·앨범의 ⋯ → 공유 → \'Spotify 위젯\'을 고르면 추가돼요. 2줄 위젯에서는 재생 중이 아닐 때 앞의 3개가 버튼으로 보여요.</string>
+    <string name="shortcuts_empty">아직 바로가기가 없어요</string>
+    <string name="shortcut_add_title">바로가기 추가</string>
+    <string name="shortcut_name_hint">이름 (예: 출근길 플레이리스트)</string>
+    <string name="shortcut_link_hint">Spotify 링크 붙여넣기</string>
+    <string name="shortcut_default_name">바로가기</string>
+    <string name="save">저장</string>
+
+    <string name="menu_timer">⏾  슬립 타이머</string>
+    <string name="menu_timer_active">⏾  슬립 타이머 (%d분 남음)</string>
+    <string name="menu_add_shortcut">＋  바로가기 추가</string>
+    <string name="menu_settings">⚙  설정</string>
+
+    <string name="timer_title">슬립 타이머</string>
+    <string name="timer_cancel">타이머 끄기 (%d분 남음)</string>
+    <string name="timer_minutes">%d분 뒤 멈춤</string>
+    <string name="timer_end_of_track">지금 곡 끝나면 멈춤</string>
+
+    <string name="toast_timer_off">슬립 타이머를 껐어요</string>
+    <string name="toast_timer_set">%d분 뒤에 Spotify를 멈출게요</string>
+    <string name="toast_timer_eot">지금 곡이 끝나면 멈출게요</string>
+    <string name="toast_timer_eot_fail">재생 중인 곡 정보를 알 수 없어요. Spotify에서 음악을 먼저 틀어 주세요</string>
+    <string name="toast_no_link">Spotify 링크를 찾지 못했어요</string>
+    <string name="toast_shortcut_saved">\'%s\' 바로가기를 저장했어요</string>
+    <string name="toast_cannot_open">Spotify를 열 수 없어요</string>
+
+    <string name="howto">사용 방법\n1. \'알림 접근 권한 허용하기\'를 눌러 이 앱을 켜 주세요. 재생 중인 곡 정보를 읽는 데만 쓰여요.\n2. \'홈 화면에 위젯 추가\'를 누르거나, 홈 화면을 길게 눌러 위젯 목록에서 추가하세요. 위젯 크기를 바꾸면 버튼 크기도 맞춰 바뀌고, 2줄 이상으로 늘리면 셔플·반복 버튼이 있는 큰 화면으로 바뀌어요.\n3. 슬립 타이머와 바로가기는 메뉴에 있어요. 1줄 위젯은 곡 제목을, 2줄 위젯은 ⋮ 버튼을 누르세요.\n4. 앨범 아트를 누르면 Spotify가 열려요.</string>
+
     <string name="widget_need_access">권한이 필요해요</string>
     <string name="widget_tap_to_setup">눌러서 설정하기</string>
     <string name="widget_idle_title">재생 중인 곡 없음</string>
     <string name="widget_idle_sub">Spotify에서 음악을 틀어 보세요</string>
+    <string name="widget_resume">▶ 이어 듣기</string>
+
     <string name="cd_play">재생</string>
     <string name="cd_pause">일시정지</string>
     <string name="cd_prev">이전 곡</string>
     <string name="cd_next">다음 곡</string>
+    <string name="cd_shuffle">셔플</string>
+    <string name="cd_repeat">반복</string>
+    <string name="cd_menu">메뉴</string>
     <string name="cd_open_spotify">Spotify 열기</string>
-    <string name="auto_pause">다른 앱 재생 시 Spotify 일시정지</string>
-    <string name="auto_pause_desc">YouTube 등 다른 앱에서 영상·음악이 재생되기 시작하면 Spotify를 자동으로 멈춰요. 알림 접근 권한이 켜져 있어야 동작해요.</string>
+    <string name="cd_move_up">위로</string>
+    <string name="cd_move_down">아래로</string>
+    <string name="cd_delete">삭제</string>
 </resources>
