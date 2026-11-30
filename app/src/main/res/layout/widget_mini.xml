@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 소형 위젯 (1×1, 2×1) : 앨범 아트 위에 재생 버튼 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_bg" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="6dp">
+
+        <ImageButton
+            android:id="@+id/btn_prev"
+            style="@style/WidgetSideButton"
+            android:contentDescription="@string/cd_prev"
+            android:src="@drawable/ic_prev"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/art"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="@string/cd_open_spotify"
+                android:scaleType="centerCrop"
+                android:src="@drawable/art_placeholder" />
+
+            <ImageButton
+                android:id="@+id/btn_play"
+                style="@style/WidgetPlayButton"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_gravity="center"
+                android:alpha="0.92" />
+        </FrameLayout>
+
+        <ImageButton
+            android:id="@+id/btn_next"
+            style="@style/WidgetSideButton"
+            android:contentDescription="@string/cd_next"
+            android:src="@drawable/ic_next"
+            android:visibility="gone" />
+    </LinearLayout>
+</FrameLayout>

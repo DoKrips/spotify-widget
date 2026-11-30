@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 가로 1줄 위젯 (예: 4×1, 6×1) -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_bg" />
+
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <ImageView
+            android:id="@+id/art"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:contentDescription="@string/cd_open_spotify"
+            android:scaleType="centerCrop"
+            android:src="@drawable/art_placeholder" />
+
+        <LinearLayout
+            android:id="@+id/text_block"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/title"
+                style="@style/WidgetTitle"
+                android:text="@string/widget_idle_title" />
+
+            <TextView
+                android:id="@+id/artist"
+                style="@style/WidgetSub"
+                android:text="@string/widget_idle_sub" />
+
+            <LinearLayout
+                android:id="@+id/progress_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <ProgressBar
+                    android:id="@+id/progress"
+                    style="@style/WidgetProgress" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <Chronometer
+                        android:id="@+id/elapsed"
+                        style="@style/WidgetTime" />
+
+                    <TextView
+                        android:id="@+id/duration"
+                        style="@style/WidgetTime"
+                        android:layout_width="0dp"
+                        android:layout_weight="1" />
+
+                    <Chronometer
+                        android:id="@+id/timer"
+                        style="@style/WidgetTime"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/btn_shuffle"
+            style="@style/WidgetSideButton"
+            android:contentDescription="@string/cd_shuffle"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btn_prev"
+            style="@style/WidgetSideButton"
+            android:contentDescription="@string/cd_prev"
+            android:src="@drawable/ic_prev" />
+
+        <ImageButton
+            android:id="@+id/btn_play"
+            style="@style/WidgetPlayButton"
+            android:layout_marginHorizontal="2dp" />
+
+        <ImageButton
+            android:id="@+id/btn_next"
+            style="@style/WidgetSideButton"
+            android:contentDescription="@string/cd_next"
+            android:src="@drawable/ic_next" />
+
+        <ImageButton
+            android:id="@+id/btn_repeat"
+            style="@style/WidgetSideButton"
+            android:contentDescription="@string/cd_repeat"
+            android:visibility="gone" />
+
+    </LinearLayout>
+</FrameLayout>
