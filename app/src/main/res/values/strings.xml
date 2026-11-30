@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Spotify 위젯</string>
+    <string name="widget_name">Spotify 플레이어</string>
+    <string name="widget_desc">Spotify에서 재생 중인 곡을 보고 제어합니다</string>
+    <string name="intro">홈 화면에서 Spotify 재생 중인 곡을 보고, 재생·일시정지·이전·다음 곡을 바로 조작할 수 있는 위젯이에요.</string>
+    <string name="btn_access">알림 접근 권한 허용하기</string>
+    <string name="btn_access_done">알림 접근 설정 다시 열기</string>
+    <string name="btn_pin">홈 화면에 위젯 추가</string>
+    <string name="btn_spotify">Spotify 열기</string>
+    <string name="howto">사용 방법\n1. \'알림 접근 권한 허용하기\'를 눌러 이 앱을 켜 주세요. 재생 중인 곡 정보를 읽는 데만 쓰여요.\n2. \'홈 화면에 위젯 추가\'를 누르거나, 홈 화면을 길게 눌러 위젯 목록에서 추가하세요.\n3. Spotify에서 음악을 틀면 위젯에 바로 표시돼요. 앨범 아트를 누르면 Spotify가 열려요.</string>
+    <string name="widget_need_access">권한이 필요해요</string>
+    <string name="widget_tap_to_setup">눌러서 설정하기</string>
+    <string name="widget_idle_title">재생 중인 곡 없음</string>
+    <string name="widget_idle_sub">Spotify에서 음악을 틀어 보세요</string>
+    <string name="cd_play">재생</string>
+    <string name="cd_pause">일시정지</string>
+    <string name="cd_prev">이전 곡</string>
+    <string name="cd_next">다음 곡</string>
+    <string name="cd_open_spotify">Spotify 열기</string>
+    <string name="auto_pause">다른 앱 재생 시 Spotify 일시정지</string>
+    <string name="auto_pause_desc">YouTube 등 다른 앱에서 영상·음악이 재생되기 시작하면 Spotify를 자동으로 멈춰요. 알림 접근 권한이 켜져 있어야 동작해요.</string>
+</resources>
